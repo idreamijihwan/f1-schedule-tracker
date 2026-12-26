@@ -1,3 +1,4 @@
+from datetime import date
 import json
 import urllib.request
 
@@ -12,16 +13,25 @@ def fetch_races():
 
 def main():
     races = fetch_races()
-    print(f"Total races: {len(races)}\n")
+    today = date.today()
 
-    for race in races:
-        circuit = race["Circuit"]
-        location = circuit["Location"]
-        print(
-            f"Round {race['round']}: {race['raceName']} | "
-            f"{race['date']} | {location['locality']}, {location['country']}"
-        )
+    upcoming = [
+        race for race in races
+        if date.fromisoformat(race["date"]) >= today
+    ]
 
+    if upcoming:
+        next_race = upcoming[0]
+        race_date = date.fromisoformat(next_race["date"])
+        days_left = (race_date - today).days
+        location = next_race["Circuit"]["Location"]
 
+        print(f"Next race: {next_race['raceName']}")
+        print(f"Date: {next_race['date']}")
+        print(f"Location: {location['locality']}, {location['country']}")
+        print(f"Days until race: {days_left}")
+    else:
+        print("No upcoming races this season.")
+        
 if __name__ == "__main__":
     main()
