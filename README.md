@@ -1,2 +1,8 @@
-# f1-schedule-tracker
-A small Python project to fetch and display Formula 1 race schedules using a public API.
+# F1 Schedule Tracker
+
+A small Python project that fetches the current Formula 1 race schedule from a public API and prints each round, race name, date, and location.
+
+## How to run
+
+```powershell
+python main.py
